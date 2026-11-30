@@ -1,0 +1,58 @@
+{
+  "sources": [
+    "dealer_paid_policy.S"
+  ],
+  "symbols": {
+    "stock_paid_descriptor_return": 5448606424,
+    "stock_selected_catalog_return": 5434789457,
+    "stock_card_text_return": 5448710196,
+    "stock_selected_description_return": 5448710581,
+    "stock_descriptor_resume": 5448658565,
+    "stock_descriptor_reject": 5448658604,
+    "stock_buy_action_resume": 5448597783,
+    "stock_event_skip": 5448582248,
+    "stock_paid_validate_slot": 5461939984,
+    "stock_place_marker_resume": 5448632513,
+    "stock_paid_receipt_return": 5448627155,
+    "stock_machine_label": 5495015056,
+    "stock_purchase_key": 5448657200
+  },
+  "hooks": [
+    {
+      "symbol": "paydirt_paid_descriptor",
+      "transfer": "jmp",
+      "address": 5448658560,
+      "original": "80f9157727"
+    },
+    {
+      "symbol": "paydirt_paid_buy_action",
+      "transfer": "jmp",
+      "address": 5448597775,
+      "original": "0fb648010fb64002"
+    },
+    {
+      "symbol": "paydirt_paid_validate_slot",
+      "transfer": "call",
+      "address": 5448627004,
+      "original": "e8cf23cb00"
+    },
+    {
+      "symbol": "paydirt_paid_place_marker",
+      "transfer": "jmp",
+      "address": 5448632506,
+      "original": "c687ca11000000"
+    },
+    {
+      "symbol": "paydirt_paid_ledger_label",
+      "transfer": "call",
+      "address": 5447465619,
+      "original": "e8f88bd502"
+    },
+    {
+      "symbol": "paydirt_paid_purchase_key",
+      "transfer": "call",
+      "address": 5448632593,
+      "original": "e81a600000"
+    }
+  ]
+}

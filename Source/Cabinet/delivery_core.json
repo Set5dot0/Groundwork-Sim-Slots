@@ -1,0 +1,25 @@
+{
+  "sources": [
+    "paydirt_delivery.S",
+    "paydirt_delivery.c"
+  ],
+  "symbols": {
+    "paydirt_native_deliver_vehicle": 5489497472,
+    "paydirt_native_runtime_formatter": 5369201984,
+    "paydirt_delivery_dispatch_resume": 5491427937
+  },
+  "hooks": [
+    {
+      "address": 5491427932,
+      "original": "e81f8be2ff",
+      "symbol": "paydirt_delivery_dispatch",
+      "transfer": "call"
+    },
+    {
+      "address": 5489497740,
+      "original": "e8af6ed4f8",
+      "symbol": "paydirt_delivery_format_gate",
+      "transfer": "call"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "sources": [
+    "paydirt_showroom_hire.S"
+  ],
+  "hooks": [
+    {
+      "address": 5448732310,
+      "symbol": "paydirt_showroom_hire_eligibility",
+      "original": "8885b8070000"
+    }
+  ],
+  "symbols": {
+    "paydirt_showroom_hire_continue": 5448732316
+  }
+}

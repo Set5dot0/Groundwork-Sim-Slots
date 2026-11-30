@@ -1,0 +1,28 @@
+{
+  "sources": [
+    "paydirt_static_chassis.S"
+  ],
+  "symbols": {
+    "paydirt_native_chassis": 5495224384
+  },
+  "hooks": [
+    {
+      "address": 5490029661,
+      "original": "e8de434f00",
+      "symbol": "paydirt_static_chassis",
+      "transfer": "call"
+    },
+    {
+      "address": 5490345043,
+      "original": "e8e8734a00",
+      "symbol": "paydirt_static_chassis",
+      "transfer": "call"
+    },
+    {
+      "address": 5491331425,
+      "original": "e8da663b00",
+      "symbol": "paydirt_static_chassis",
+      "transfer": "call"
+    }
+  ]
+}

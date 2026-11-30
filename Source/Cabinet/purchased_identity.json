@@ -1,0 +1,46 @@
+{
+  "sources": [
+    "paydirt_identity.S",
+    "paydirt_body.S",
+    "paydirt_rock_collision.S",
+    "paydirt_player_walk.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "paydirt_body_pickup",
+      "address": 5446839910,
+      "original": "bb15000000"
+    },
+    {
+      "address": 5493765607,
+      "symbol": "paydirt_rock_collision",
+      "original": "e804c60100",
+      "transfer": "call"
+    },
+    {
+      "address": 5493910535,
+      "symbol": "paydirt_rock_collision",
+      "original": "e8e48fffff",
+      "transfer": "call"
+    },
+    {
+      "address": 5493922215,
+      "symbol": "paydirt_rock_collision",
+      "original": "e84462ffff",
+      "transfer": "call"
+    },
+    {
+      "symbol": "paydirt_player_walk",
+      "address": 5490074819,
+      "original": "4180bf0406000000"
+    }
+  ],
+  "symbols": {
+    "paydirt_body_stock": 5446839915,
+    "paydirt_body_finish": 5446839826,
+    "paydirt_stock_rock_specs": 5556024064,
+    "paydirt_native_rock_collision": 5493881840,
+    "paydirt_player_walk_stock": 5490074827,
+    "paydirt_player_walk_rectangular": 5490077504
+  }
+}

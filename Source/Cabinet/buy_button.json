@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "mark_buy_button.S"
+  ],
+  "hooks": [
+    {
+      "address": 5448733335,
+      "symbol": "paydirt_write_buy_button",
+      "original": "8885f0000000"
+    },
+    {
+      "address": 5448733351,
+      "symbol": "paydirt_compare_buy_button",
+      "original": "e8748844fe"
+    }
+  ],
+  "symbols": {
+    "paydirt_buy_button_resume": 5448733341,
+    "paydirt_buy_action_equal": 5419670304,
+    "paydirt_buy_compare_resume": 5448733356
+  }
+}

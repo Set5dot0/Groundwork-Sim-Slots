@@ -1,0 +1,23 @@
+{
+  "sources": [
+    "paydirt_spatial_engine.S"
+  ],
+  "hooks": [
+    {
+      "address": 5444763848,
+      "symbol": "paydirt_spatial_engine_layers",
+      "original": "440fb6b40816060000"
+    },
+    {
+      "address": 5444766753,
+      "symbol": "paydirt_spatial_engine_retire",
+      "original": "80b80406000001"
+    }
+  ],
+  "symbols": {
+    "paydirt_spatial_resolve_layers": 5444763857,
+    "paydirt_spatial_next_machine": 5444763408,
+    "paydirt_spatial_active_check": 5444766760,
+    "paydirt_spatial_stale_source": 5444766766
+  }
+}

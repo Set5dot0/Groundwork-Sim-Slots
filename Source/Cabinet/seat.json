@@ -1,0 +1,15 @@
+{
+  "sources": [
+    "paydirt_seat.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "paydirt_seat_hook",
+      "address": 5444533858,
+      "original": "498b90482e0000"
+    }
+  ],
+  "symbols": {
+    "paydirt_seat_resume": 5444533865
+  }
+}

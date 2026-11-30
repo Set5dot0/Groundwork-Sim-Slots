@@ -1,0 +1,17 @@
+{
+  "sources": [
+    "seat_bridge.c"
+  ],
+  "symbols": {
+    "paydirt_create_mapping": 5528066488,
+    "paydirt_map_view": 5528066472,
+    "paydirt_process_id": 5528066568,
+    "paydirt_counter": 5528066840,
+    "paydirt_frequency": 5528066848,
+    "paydirt_random_bytes": 5528065656,
+    "paydirt_module_name": 5528066984,
+    "paydirt_wait": 5528066872,
+    "paydirt_close": 5528067056,
+    "paydirt_create_process": 5528066224
+  }
+}

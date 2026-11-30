@@ -1,0 +1,581 @@
+[
+  {
+    "name": "paydirt_create_mapping",
+    "old": "0x1497e29b8",
+    "new": "0x1497f99b8"
+  },
+  {
+    "name": "paydirt_map_view",
+    "old": "0x1497e29a8",
+    "new": "0x1497f99a8"
+  },
+  {
+    "name": "paydirt_process_id",
+    "old": "0x1497e2a08",
+    "new": "0x1497f9a08"
+  },
+  {
+    "name": "paydirt_counter",
+    "old": "0x1497e2b18",
+    "new": "0x1497f9b18"
+  },
+  {
+    "name": "paydirt_frequency",
+    "old": "0x1497e2b20",
+    "new": "0x1497f9b20"
+  },
+  {
+    "name": "paydirt_random_bytes",
+    "old": "0x1497e2678",
+    "new": "0x1497f9678"
+  },
+  {
+    "name": "paydirt_module_name",
+    "old": "0x1497e2ba8",
+    "new": "0x1497f9ba8"
+  },
+  {
+    "name": "paydirt_wait",
+    "old": "0x1497e2b38",
+    "new": "0x1497f9b38"
+  },
+  {
+    "name": "paydirt_close",
+    "old": "0x1497e2bf0",
+    "new": "0x1497f9bf0"
+  },
+  {
+    "name": "paydirt_create_process",
+    "old": "0x1497e28b0",
+    "new": "0x1497f98b0"
+  },
+  {
+    "name": "paydirt_showroom_image_load_continue",
+    "old": "0x143d74984",
+    "new": "0x143b54cd4"
+  },
+  {
+    "name": "paydirt_showroom_image_card_continue",
+    "old": "0x144c16b58",
+    "new": "0x144c16c88"
+  },
+  {
+    "name": "paydirt_showroom_image_fallback",
+    "old": "0x144c16c78",
+    "new": "0x144c16da8"
+  },
+  {
+    "name": "paydirt_showroom_image_apply",
+    "old": "0x144c16caa",
+    "new": "0x144c16dda"
+  },
+  {
+    "name": "paydirt_load_ui_image",
+    "old": "0x143202da0",
+    "new": "0x1432038f0"
+  },
+  {
+    "name": "paydirt_drop_ui_arc",
+    "old": "0x140375d60",
+    "new": "0x140375d60"
+  },
+  {
+    "name": "paydirt_showroom_image_load",
+    "old": "0x143d7497c",
+    "new": "0x143b54ccc",
+    "old_bytes": "45893c24488b4610",
+    "new_bytes": "45893c24488b4610"
+  },
+  {
+    "name": "paydirt_showroom_image_card",
+    "old": "0x144c16b4c",
+    "new": "0x144c16c7c",
+    "old_bytes": "410fb67c2434410fb65c2435",
+    "new_bytes": "410fb67c2434410fb65c2435"
+  },
+  {
+    "name": "paydirt_buy_button_resume",
+    "old": "0x144c5116d",
+    "new": "0x144c5129d"
+  },
+  {
+    "name": "paydirt_buy_action_equal",
+    "old": "0x143099b20",
+    "new": "0x143099b20"
+  },
+  {
+    "name": "paydirt_buy_compare_resume",
+    "old": "0x144c5117c",
+    "new": "0x144c512ac"
+  },
+  {
+    "name": "paydirt_write_buy_button",
+    "old": "0x144c51167",
+    "new": "0x144c51297",
+    "old_bytes": "8885f0000000",
+    "new_bytes": "8885f0000000"
+  },
+  {
+    "name": "paydirt_compare_buy_button",
+    "old": "0x144c51177",
+    "new": "0x144c512a7",
+    "old_bytes": "e8a48944fe",
+    "new_bytes": "e8748844fe"
+  },
+  {
+    "name": "train_reader_return",
+    "old": "0x1458f22f7",
+    "new": "0x1458f6287"
+  },
+  {
+    "name": "train_reader_alloc",
+    "old": "0x148ec6d90",
+    "new": "0x148ede6b0"
+  },
+  {
+    "name": "train_reader_native_read",
+    "old": "0x14038bf30",
+    "new": "0x14038bf30"
+  },
+  {
+    "name": "train_reader_native_vectored",
+    "old": "0x1432080a0",
+    "new": "0x143208c20"
+  },
+  {
+    "name": "train_reader_native_read_to_end",
+    "old": "0x14037e010",
+    "new": "0x14037e010"
+  },
+  {
+    "name": "train_reader_native_last",
+    "old": "0x145adf7a0",
+    "new": "0x145ae3740"
+  },
+  {
+    "name": "train_reader_native_oom",
+    "old": "0x1493e4655",
+    "new": "0x1493fbf95"
+  },
+  {
+    "name": "train_reader",
+    "old": "0x1458f22f0",
+    "new": "0x1458f6280",
+    "old_bytes": "5657534883ec20",
+    "new_bytes": "5657534883ec20"
+  },
+  {
+    "name": "paydirt_native_deliver_vehicle",
+    "old": "0x14732cd40",
+    "new": "0x147331580"
+  },
+  {
+    "name": "paydirt_native_runtime_formatter",
+    "old": "0x140078540",
+    "new": "0x140078540"
+  },
+  {
+    "name": "paydirt_delivery_dispatch_resume",
+    "old": "0x147502711",
+    "new": "0x147508a61"
+  },
+  {
+    "name": "paydirt_delivery_dispatch",
+    "old": "0x14750270c",
+    "new": "0x147508a5c",
+    "old_bytes": "e82fa6e2ff",
+    "new_bytes": "e81f8be2ff"
+  },
+  {
+    "name": "paydirt_delivery_format_gate",
+    "old": "0x14732ce4c",
+    "new": "0x14733168c",
+    "old_bytes": "e8efb6d4f8",
+    "new_bytes": "e8af6ed4f8"
+  },
+  {
+    "name": "paydirt_stock_dealer_names",
+    "old": "0x14a1a3210",
+    "new": "0x14a1ba0b8"
+  },
+  {
+    "name": "paydirt_detail_header_stock",
+    "old": "0x144c4dd67",
+    "new": "0x144c4de97"
+  },
+  {
+    "name": "paydirt_detail_header_custom",
+    "old": "0x144c4dfe0",
+    "new": "0x144c4e110"
+  },
+  {
+    "name": "paydirt_detail_label_stock",
+    "old": "0x144c4ec45",
+    "new": "0x144c4ed75"
+  },
+  {
+    "name": "paydirt_detail_label_custom",
+    "old": "0x144c4ee80",
+    "new": "0x144c4efb0"
+  },
+  {
+    "name": "paydirt_detail_header",
+    "old": "0x144c4dd60",
+    "new": "0x144c4de90",
+    "old_bytes": "488d0da9545505",
+    "new_bytes": "488d0d21c25605"
+  },
+  {
+    "name": "paydirt_detail_label",
+    "old": "0x144c4ec3e",
+    "new": "0x144c4ed6e",
+    "old_bytes": "488d0dcb455505",
+    "new_bytes": "488d0d43b35605"
+  },
+  {
+    "name": "paydirt_showroom_hire_continue",
+    "old": "0x144c50d6c",
+    "new": "0x144c50e9c"
+  },
+  {
+    "name": "paydirt_showroom_hire_eligibility",
+    "old": "0x144c50d66",
+    "new": "0x144c50e96",
+    "old_bytes": "8885b8070000",
+    "new_bytes": "8885b8070000"
+  },
+  {
+    "name": "paydirt_showroom_append_continue",
+    "old": "0x144c16b05",
+    "new": "0x144c16c35"
+  },
+  {
+    "name": "paydirt_showroom_debug_continue",
+    "old": "0x144c16e46",
+    "new": "0x144c16f76"
+  },
+  {
+    "name": "paydirt_showroom_card_continue",
+    "old": "0x144c17d43",
+    "new": "0x144c17e73"
+  },
+  {
+    "name": "paydirt_showroom_select_continue",
+    "old": "0x144c2d1ce",
+    "new": "0x144c2d34e"
+  },
+  {
+    "name": "paydirt_showroom_select_noop",
+    "old": "0x144c2c2e8",
+    "new": "0x144c2c468"
+  },
+  {
+    "name": "paydirt_machine_display_name",
+    "old": "0x147862870",
+    "new": "0x147874690"
+  },
+  {
+    "name": "paydirt_showroom_reserve",
+    "old": "0x149440000",
+    "new": "0x149457940"
+  },
+  {
+    "name": "paydirt_showroom_append_hook",
+    "old": "0x144c16afe",
+    "new": "0x144c16c2e",
+    "old_bytes": "488b85a0060000",
+    "new_bytes": "488b85a0060000"
+  },
+  {
+    "name": "paydirt_showroom_name_debug",
+    "old": "0x144c16e41",
+    "new": "0x144c16f71",
+    "old_bytes": "e82abac402",
+    "new_bytes": "e81ad7c502"
+  },
+  {
+    "name": "paydirt_showroom_name_card",
+    "old": "0x144c17d3e",
+    "new": "0x144c17e6e",
+    "old_bytes": "e82dabc402",
+    "new_bytes": "e81dc8c502"
+  },
+  {
+    "name": "paydirt_showroom_select",
+    "old": "0x144c2d1c6",
+    "new": "0x144c2d346",
+    "old_bytes": "0fb648010fb64002",
+    "new_bytes": "0fb648010fb64002"
+  },
+  {
+    "name": "stock_paid_descriptor_return",
+    "old": "0x144c32158",
+    "new": "0x144c322d8"
+  },
+  {
+    "name": "stock_selected_catalog_return",
+    "old": "0x143d02f71",
+    "new": "0x143f04e51"
+  },
+  {
+    "name": "stock_card_text_return",
+    "old": "0x144c4b704",
+    "new": "0x144c4b834"
+  },
+  {
+    "name": "stock_selected_description_return",
+    "old": "0x144c4b885",
+    "new": "0x144c4b9b5"
+  },
+  {
+    "name": "stock_descriptor_resume",
+    "old": "0x144c3ed55",
+    "new": "0x144c3ee85"
+  },
+  {
+    "name": "stock_descriptor_reject",
+    "old": "0x144c3ed7c",
+    "new": "0x144c3eeac"
+  },
+  {
+    "name": "stock_buy_action_resume",
+    "old": "0x144c2ff97",
+    "new": "0x144c30117"
+  },
+  {
+    "name": "stock_event_skip",
+    "old": "0x144c2c2e8",
+    "new": "0x144c2c468"
+  },
+  {
+    "name": "stock_paid_validate_slot",
+    "old": "0x1458e5d20",
+    "new": "0x1458e9710"
+  },
+  {
+    "name": "stock_place_marker_resume",
+    "old": "0x144c38741",
+    "new": "0x144c388c1"
+  },
+  {
+    "name": "stock_paid_receipt_return",
+    "old": "0x144c37253",
+    "new": "0x144c373d3"
+  },
+  {
+    "name": "stock_machine_label",
+    "old": "0x147862870",
+    "new": "0x147874690"
+  },
+  {
+    "name": "stock_purchase_key",
+    "old": "0x144c3e800",
+    "new": "0x144c3e930"
+  },
+  {
+    "name": "paydirt_paid_descriptor",
+    "old": "0x144c3ed50",
+    "new": "0x144c3ee80",
+    "old_bytes": "80f9157727",
+    "new_bytes": "80f9157727"
+  },
+  {
+    "name": "paydirt_paid_buy_action",
+    "old": "0x144c2ff8f",
+    "new": "0x144c3010f",
+    "old_bytes": "0fb648010fb64002",
+    "new_bytes": "0fb648010fb64002"
+  },
+  {
+    "name": "paydirt_paid_validate_slot",
+    "old": "0x144c371bc",
+    "new": "0x144c3733c",
+    "old_bytes": "e85febca00",
+    "new_bytes": "e8cf23cb00"
+  },
+  {
+    "name": "paydirt_paid_place_marker",
+    "old": "0x144c3873a",
+    "new": "0x144c388ba",
+    "old_bytes": "c687ca11000000",
+    "new_bytes": "c687ca11000000"
+  },
+  {
+    "name": "paydirt_paid_ledger_label",
+    "old": "0x144b1b983",
+    "new": "0x144b1ba93",
+    "old_bytes": "e8e86ed402",
+    "new_bytes": "e8f88bd502"
+  },
+  {
+    "name": "paydirt_paid_purchase_key",
+    "old": "0x144c38791",
+    "new": "0x144c38911",
+    "old_bytes": "e86a600000",
+    "new_bytes": "e81a600000"
+  },
+  {
+    "name": "paydirt_native_chassis",
+    "old": "0x147895a20",
+    "new": "0x1478a7840"
+  },
+  {
+    "name": "paydirt_static_chassis",
+    "old": "0x1473aeb0d",
+    "new": "0x1473b345d",
+    "old_bytes": "e80e6f4e00",
+    "new_bytes": "e8de434f00"
+  },
+  {
+    "name": "paydirt_static_chassis",
+    "old": "0x1473fb103",
+    "new": "0x147400453",
+    "old_bytes": "e818a94900",
+    "new_bytes": "e8e8734a00"
+  },
+  {
+    "name": "paydirt_static_chassis",
+    "old": "0x1474eae11",
+    "new": "0x1474f1161",
+    "old_bytes": "e80aac3a00",
+    "new_bytes": "e8da663b00"
+  },
+  {
+    "name": "paydirt_body_stock",
+    "old": "0x144a82d5b",
+    "new": "0x144a82e6b"
+  },
+  {
+    "name": "paydirt_body_finish",
+    "old": "0x144a82d02",
+    "new": "0x144a82e12"
+  },
+  {
+    "name": "paydirt_stock_rock_specs",
+    "old": "0x14b2880e0",
+    "new": "0x14b2a3300"
+  },
+  {
+    "name": "paydirt_native_rock_collision",
+    "old": "0x147754500",
+    "new": "0x14775fbf0"
+  },
+  {
+    "name": "paydirt_player_walk_stock",
+    "old": "0x1473b9aca",
+    "new": "0x1473be4cb"
+  },
+  {
+    "name": "paydirt_player_walk_rectangular",
+    "old": "0x1473b9cb0",
+    "new": "0x1473bef40"
+  },
+  {
+    "name": "paydirt_body_pickup",
+    "old": "0x144a82d56",
+    "new": "0x144a82e66",
+    "old_bytes": "bb15000000",
+    "new_bytes": "bb15000000"
+  },
+  {
+    "name": "paydirt_rock_collision",
+    "old": "0x147739027",
+    "new": "0x1477435e7",
+    "old_bytes": "e8d4b40100",
+    "new_bytes": "e804c60100"
+  },
+  {
+    "name": "paydirt_rock_collision",
+    "old": "0x1477590f8",
+    "new": "0x147766c07",
+    "old_bytes": "e803b4ffff",
+    "new_bytes": "e8e48fffff"
+  },
+  {
+    "name": "paydirt_rock_collision",
+    "old": "0x147759eb8",
+    "new": "0x1477699a7",
+    "old_bytes": "e843a6ffff",
+    "new_bytes": "e84462ffff"
+  },
+  {
+    "name": "paydirt_player_walk",
+    "old": "0x1473b9ac2",
+    "new": "0x1473be4c3",
+    "old_bytes": "f30f10351a03e103",
+    "new_bytes": "4180bf0406000000"
+  },
+  {
+    "name": "paydirt_seat_resume",
+    "old": "0x14484fd59",
+    "new": "0x14484fe69"
+  },
+  {
+    "name": "paydirt_seat_hook",
+    "old": "0x14484fd52",
+    "new": "0x14484fe62",
+    "old_bytes": "498b90482e0000",
+    "new_bytes": "498b90482e0000"
+  },
+  {
+    "name": "paydirt_spatial_resolve_layers",
+    "old": "0x144887fc1",
+    "new": "0x1448880d1"
+  },
+  {
+    "name": "paydirt_spatial_next_machine",
+    "old": "0x144887e00",
+    "new": "0x144887f10"
+  },
+  {
+    "name": "paydirt_spatial_active_check",
+    "old": "0x144888b18",
+    "new": "0x144888c28"
+  },
+  {
+    "name": "paydirt_spatial_stale_source",
+    "old": "0x144888b1e",
+    "new": "0x144888c2e"
+  },
+  {
+    "name": "paydirt_spatial_engine_layers",
+    "old": "0x144887fb8",
+    "new": "0x1448880c8",
+    "old_bytes": "440fb6b40816060000",
+    "new_bytes": "440fb6b40816060000"
+  },
+  {
+    "name": "paydirt_spatial_engine_retire",
+    "old": "0x144888b11",
+    "new": "0x144888c21",
+    "old_bytes": "80b80406000001",
+    "new_bytes": "80b80406000001"
+  },
+  {
+    "name": "stock_economy_resume",
+    "old": "0x143fd5b61",
+    "new": "0x143dff791"
+  },
+  {
+    "name": "stock_company_balance",
+    "old": "0x144b16e30",
+    "new": "0x144b16f40"
+  },
+  {
+    "name": "stock_add_ledger_detail",
+    "old": "0x144b16fa0",
+    "new": "0x144b170b0"
+  },
+  {
+    "name": "stock_reserve_posting",
+    "old": "0x1493e0470",
+    "new": "0x1493f7db0"
+  },
+  {
+    "name": "paydirt_economy_hook",
+    "old": "0x143fd5b5a",
+    "new": "0x143dff78a",
+    "old_bytes": "0fb686fa200000",
+    "new_bytes": "0fb686fa200000"
+  }
+]

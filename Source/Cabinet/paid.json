@@ -1,0 +1,38 @@
+{
+  "sources": [
+    "paydirt_showroom.c",
+    "paydirt_showroom.S",
+    "paid.S"
+  ],
+  "hooks": [
+    {
+      "address": 5448494126,
+      "symbol": "paydirt_showroom_append_hook",
+      "original": "488b85a0060000"
+    },
+    {
+      "address": 5448494961,
+      "symbol": "paydirt_showroom_name_debug",
+      "original": "e81ad7c502"
+    },
+    {
+      "address": 5448498798,
+      "symbol": "paydirt_showroom_name_card",
+      "original": "e81dc8c502"
+    },
+    {
+      "address": 5448586054,
+      "symbol": "paydirt_showroom_select",
+      "original": "0fb648010fb64002"
+    }
+  ],
+  "symbols": {
+    "paydirt_showroom_append_continue": 5448494133,
+    "paydirt_showroom_debug_continue": 5448494966,
+    "paydirt_showroom_card_continue": 5448498803,
+    "paydirt_showroom_select_continue": 5448586062,
+    "paydirt_showroom_select_noop": 5448582248,
+    "paydirt_machine_display_name": 5495015056,
+    "paydirt_showroom_reserve": 5524257088
+  }
+}
