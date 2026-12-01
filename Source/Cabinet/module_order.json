@@ -12,5 +12,6 @@
   "physics.json",
   "paydirt_hitch.json",
   "dealer_pending_vehicle.json",
-  "exit.json"
+  "exit.json",
+  "entry_prompt.json"
 ]

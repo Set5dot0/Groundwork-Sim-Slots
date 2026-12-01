@@ -1,4 +1,4 @@
-PAYDIRT SLOTS v0.1.5
+PAYDIRT SLOTS v0.1.6
 Groundwork Simulator 0.1.4.8 · Windows x64 · Single-player
 
 INSTALL
@@ -13,7 +13,8 @@ BUY AND PLAY
 
 1. Open Machine Dealer > Machines & Equipment and buy the Paydirt Slot
    Machine for €1,000. Keep a delivery bay clear.
-2. Approach the delivered cabinet and press E to open the full-screen panel.
+2. Aim at the delivered cabinet to see Play Slots, then press E to open
+   the full-screen panel.
 3. Click a bet of €500, €2,500, or €5,000, then click Spin.
 4. Click Leave cabinet or press Esc to return to the game on foot, facing
    the cabinet. Groundwork's Enter Machine control also exits the cabinet.

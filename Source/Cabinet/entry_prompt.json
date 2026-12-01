@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "paydirt_entry_prompt.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "paydirt_context_entry_prompt",
+      "address": 5447656399,
+      "original": "488d158b2b5805"
+    },
+    {
+      "symbol": "paydirt_overlay_entry_prompt",
+      "address": 5447868135,
+      "original": "488d1573f05405"
+    }
+  ],
+  "symbols": {
+    "paydirt_context_entry_resume": 5447656406,
+    "paydirt_overlay_entry_resume": 5447868142,
+    "paydirt_stock_entry_format": 5537320801
+  }
+}
