@@ -2,7 +2,7 @@
 
 Buy the **Paydirt Slot Machine** for €1,000 from the Machine Dealer in Groundwork Simulator. Bets and payouts use your single-player company account.
 
-[Download Paydirt Slots v0.1.6](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases/tag/v0.1.6)
+[Download Paydirt Slots v0.1.6](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases/tag/v0.1.6-r1)
 
 ## Install and play
 
@@ -19,3 +19,7 @@ Machine Transport uses the cabinet's own name and model. [Machine Transport sour
 ## Build
 
 [Source and build instructions](Source/BUILD.md)
+
+## Asset use
+
+You may install and play using SetAName’s original mod assets. Get written permission before reuploading or reusing them. Third-party material follows its existing licenses. [Asset license](ASSET_LICENSE.txt)
