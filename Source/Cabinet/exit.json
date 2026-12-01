@@ -1,0 +1,23 @@
+{
+  "sources": [
+    "paydirt_exit.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "paydirt_exit_place",
+      "address": 5489457172,
+      "original": "0fb685be050000"
+    },
+    {
+      "symbol": "paydirt_exit_service",
+      "address": 5491467196,
+      "original": "0f28b5a0320000"
+    }
+  ],
+  "symbols": {
+    "paydirt_exit_dispatch": 5489457179,
+    "paydirt_exit_transform": 5489459157,
+    "paydirt_exit_service_resume": 5491467203,
+    "paydirt_native_dismount": 5489456144
+  }
+}

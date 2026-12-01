@@ -1,0 +1,53 @@
+{
+  "sources": [
+    "paydirt_hitch.S",
+    "paydirt_hitch_marker.c",
+    "paydirt_hitch_caravan.S"
+  ],
+  "symbols": {
+    "paydirt_hitch_visual_continue": 5444106351,
+    "paydirt_hitch_visual_wheels": 5444108505,
+    "paydirt_hitch_action_continue": 5495160399,
+    "paydirt_hitch_action_ineligible": 5495162716,
+    "paydirt_hitch_hint_continue": 5495163621,
+    "paydirt_hitch_hint_ineligible": 5495164372,
+    "paydirt_hitch_hud_continue": 5447643918,
+    "paydirt_hitch_hud_next": 5447643856,
+    "paydirt_hitch_restore_continue": 5495165902,
+    "paydirt_hitch_restore_detach": 5495165948,
+    "paydirt_hitch_caravan_continue": 5492490151,
+    "paydirt_hitch_caravan_ineligible": 5492490505
+  },
+  "hooks": [
+    {
+      "address": 5444106344,
+      "original": "4c8bbd48090000",
+      "symbol": "paydirt_hitch_visual"
+    },
+    {
+      "address": 5495160392,
+      "original": "4c01c3488b7908",
+      "symbol": "paydirt_hitch_action"
+    },
+    {
+      "address": 5495163614,
+      "original": "0fb68216060000",
+      "symbol": "paydirt_hitch_hint"
+    },
+    {
+      "address": 5447643911,
+      "original": "0fb68016060000",
+      "symbol": "paydirt_hitch_hud"
+    },
+    {
+      "address": 5495165894,
+      "original": "80bc070406000000",
+      "symbol": "paydirt_hitch_restore"
+    },
+    {
+      "address": 5492490143,
+      "original": "4901c1488d4c244c",
+      "symbol": "paydirt_hitch_caravan"
+    }
+  ]
+}

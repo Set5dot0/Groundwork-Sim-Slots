@@ -1,43 +1,43 @@
-PAYDIRT SLOTS v0.1.1
-Groundwork Simulator 0.1.4.8 · Windows x64 · Single-player test build
+PAYDIRT SLOTS v0.1.5
+Groundwork Simulator 0.1.4.8 · Windows x64 · Single-player
 
 INSTALL
 
 1. Close Groundwork Simulator and extract the entire ZIP.
-2. Run Install_Paydirt.cmd. Select game.exe from your Steam installation.
-   In Steam, Manage > Browse local files opens that folder.
-3. Launch Groundwork through Steam and open a single-player save.
+2. If you used a previous standalone Paydirt installer, run
+   Remove_Paydirt.cmd from this ZIP first. It preserves your saves.
+3. Run Install_Paydirt.cmd and select game.exe in your Steam installation.
+4. Launch Groundwork through Steam and open your single-player save.
 
 BUY AND PLAY
 
-1. Open Machine Dealer > Machines & Equipment.
-2. Buy Paydirt Slot Machine for €1,000 with a clear delivery bay.
-3. Walk up to the delivered cabinet and press E to open the panel.
-4. Press Shift+F6 to cycle bets and Shift+F7 to spin. The bet options
-   are 25, 50 and 100. Press E again to leave the cabinet.
+1. Open Machine Dealer > Machines & Equipment and buy the Paydirt Slot
+   Machine for €1,000. Keep a delivery bay clear.
+2. Approach the delivered cabinet and press E to open the full-screen panel.
+3. Click a bet of €500, €2,500, or €5,000, then click Spin.
+4. Click Leave cabinet or press Esc to return to the game on foot, facing
+   the cabinet. Groundwork's Enter Machine control also exits the cabinet.
 
-Your company balance pays the bet and receives the gross payout. A losing
-spin costs the bet. A spin is declined if the company cannot afford it.
-The panel shows the reels, gross payout, new balance and paytable.
+Your company account pays the bet and receives any payout. The panel
+displays your balance and the paytable. Run Preview_Paydirt.cmd to try
+the mouse controls with a preview balance outside the game.
 
-The cabinet stays where it is delivered. Some game prompts and fleet labels
-can show PU-44 because the cabinet uses its machine-entry interaction.
-Once installed, the cabinet and company balance use Groundwork's usual
-save process. Test in a separate single-player save before using your main one.
+The cabinet stays in its delivery bay. The hitch is disabled for
+Paydirt cabinets, including previously purchased cabinets. Other
+vehicles keep their usual hitch controls.
 
 COMPATIBILITY
 
-The installer recognizes stock Windows 0.1.4.8 and the matching Menu Map
-Selector v0.3.3 executable. The Orange Lambo campaign mod uses the
-same dealer hooks, so remove it before installing Paydirt Slots.
+This installer supports stock Windows 0.1.4.8 and Menu Map Selector
+v0.3.3. Use the current Groundwork Mod Launcher to combine Paydirt Slots
+with other supported mods.
+The standalone Orange Lambo and Paydirt installers share dealer
+code. Restore the base executable before using a standalone installer.
 
-The native patches were rebuilt and checked against the exact stock and
-Menu Map Selector 0.1.4.8 files. Live Windows gameplay still needs a test.
+The panel uses a borderless full-screen window. Turn off the game's
+Exclusive Fullscreen setting if the panel is hidden behind Groundwork.
+The installer and game integration were checked with native fixtures.
+Live Windows input and rendering still need a playtest.
 
-If you used Paydirt Slots v0.1.0, run Remove_Paydirt.cmd first to clear its
-install record. A Steam-updated executable is preserved during removal.
-Use the earlier release to install on Groundwork Simulator 0.1.4.7.
-
-Run Preview_Paydirt.cmd to try the panel without opening Groundwork. It
-uses a preview balance. Run Remove_Paydirt.cmd to restore the supported
-executable from before installation.
+Run Remove_Paydirt.cmd to restore the executable from before
+installation. Source and build instructions are in Source.

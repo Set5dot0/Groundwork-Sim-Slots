@@ -7,12 +7,14 @@
 static SlotChannel shared;
 static uint8_t simulation[0x3200];
 static uint8_t object[VEHICLE_LENGTH];
-static int64_t external_balance = 250;
+static int64_t external_balance = 10000;
 static int64_t clock_ticks = 10000;
-static uint32_t rolls[12];
+static uint32_t rolls[16];
 static unsigned roll_index;
 static unsigned settlements;
 static unsigned helper_launches;
+static unsigned dismounts;
+static unsigned event_queue;
 static int verified_company = 1;
 static int on_economy_thread;
 
@@ -84,6 +86,13 @@ Wait paydirt_wait = mock_wait;
 Close paydirt_close = mock_close;
 Spawn paydirt_create_process = mock_spawn;
 
+void WIN paydirt_native_dismount(uint8_t *sim, void *events)
+{
+    assert(sim == simulation && events == &event_queue && !on_economy_thread);
+    ++dismounts;
+    sim[FOOT_STATE] = 1;
+}
+
 int WIN paydirt_identity_matches(const uint8_t *machine) { return machine[0] == 9; }
 
 int WIN paydirt_balance(const uint8_t *sim, int64_t *value)
@@ -136,52 +145,106 @@ int main(void)
 
     object[0] = 9;
     paydirt_seat_tick(simulation, 0);
-    assert(shared.magic == UINT32_C(0x544f4c53) && shared.version == 1);
+    assert(shared.magic == UINT32_C(0x544f4c53) && shared.version == 2);
     assert(shared.cabinet_active && !shared.balance_ready && helper_launches == 1);
+    const uint32_t first_seat = shared.seat_serial;
+    assert(first_seat);
 
     rolls[0] = UINT32_MAX; /* Rejected to avoid modulo bias. */
     rolls[1] = 100;
     rolls[2] = 121;
     rolls[3] = 29;
-    uint32_t pending = request(25, 1000);
+    uint32_t pending = request(500, 1000);
     economy_tick();
     assert(shared.balance_ready && shared.heartbeat == clock_ticks);
     assert(shared.response_sequence == pending && shared.status == SETTLED);
     assert(shared.symbols[0] == 0 && shared.symbols[1] == 0 && shared.symbols[2] == 0);
-    assert(shared.balance == 400 && external_balance == 400 && shared.gross_payout == 175);
+    assert(shared.balance == 13000 && external_balance == 13000 && shared.gross_payout == 3500);
     assert(settlements == 1 && roll_index == 4);
     economy_tick();
     assert(settlements == 1 && roll_index == 4);
 
-    pending = request(100, 0);
+    rolls[4] = 0;
+    rolls[5] = 31;
+    rolls[6] = 56;
+    pending = request(2500, 1000);
     economy_tick();
-    assert(shared.response_sequence == pending && shared.status == UNAVAILABLE && settlements == 1);
-    pending = request(99, 1000);
-    economy_tick();
-    assert(shared.response_sequence == pending && shared.status == UNAVAILABLE && roll_index == 4);
+    assert(shared.response_sequence == pending && shared.status == SETTLED);
+    assert(shared.balance == 10500 && external_balance == 10500 && shared.gross_payout == 0);
 
-    external_balance = 20;
-    pending = request(25, 3500);
+    rolls[7] = 98;
+    rolls[8] = 97;
+    rolls[9] = 96;
+    pending = request(5000, 1000);
+    economy_tick();
+    assert(shared.response_sequence == pending && shared.status == SETTLED);
+    assert(shared.balance == 880500 && external_balance == 880500 && shared.gross_payout == 875000);
+    assert(settlements == 3 && roll_index == 10);
+
+    pending = request(5000, 0);
+    economy_tick();
+    assert(shared.response_sequence == pending && shared.status == UNAVAILABLE);
+    const int invalid_bets[] = {25, 50, 100, 2499, 5001};
+    for (size_t i = 0; i < sizeof(invalid_bets) / sizeof(invalid_bets[0]); ++i) {
+        pending = request(invalid_bets[i], 1000);
+        economy_tick();
+        assert(shared.response_sequence == pending && shared.status == UNAVAILABLE);
+        assert(external_balance == 880500 && settlements == 3 && roll_index == 10);
+    }
+
+    external_balance = 4999;
+    pending = request(5000, 3500);
     economy_tick();
     assert(shared.response_sequence == pending && shared.status == INSUFFICIENT);
-    assert(external_balance == 20 && shared.balance == 20 && settlements == 1);
+    assert(external_balance == 4999 && shared.balance == 4999 && settlements == 3);
 
     simulation[FOOT_STATE] = 1;
-    pending = request(25, 1000);
+    pending = request(500, 1000);
     paydirt_seat_tick(simulation, 0);
     economy_tick();
     assert(!shared.cabinet_active && !shared.balance_ready);
-    assert(shared.response_sequence == pending && shared.status == UNAVAILABLE && settlements == 1);
+    assert(shared.response_sequence == pending && shared.status == UNAVAILABLE && settlements == 3);
 
     simulation[FOOT_STATE] = 0;
     clock_ticks += 300;
     paydirt_seat_tick(simulation, 0);
     assert(helper_launches == 1);
     verified_company = 0;
-    pending = request(50, 1000);
+    pending = request(2500, 1000);
     economy_tick();
     assert(!shared.balance_ready && shared.status == UNAVAILABLE && shared.response_sequence == pending);
-    assert(external_balance == 20 && settlements == 1);
-    puts("Native cabinet IPC: activation, payouts, expiry, duplicate prevention and invalid funds passed.");
+    assert(external_balance == 4999 && settlements == 3);
+    assert(shared.seat_serial && shared.seat_serial != first_seat);
+    shared.exit_serial = first_seat;
+    shared.exit_deadline = clock_ticks + 1000;
+    paydirt_process_exit_request(simulation, &event_queue);
+    assert(!dismounts && !shared.exit_serial && !simulation[FOOT_STATE]);
+
+    shared.exit_serial = shared.seat_serial;
+    shared.exit_deadline = clock_ticks - 1;
+    paydirt_process_exit_request(simulation, &event_queue);
+    assert(!dismounts && !shared.exit_serial && !simulation[FOOT_STATE]);
+
+    shared.exit_serial = shared.seat_serial;
+    shared.exit_deadline = clock_ticks + 1000;
+    simulation[SIMULATION_OVERRIDE] = 1;
+    paydirt_process_exit_request(simulation, &event_queue);
+    assert(!dismounts && !shared.exit_serial && !simulation[FOOT_STATE]);
+    simulation[SIMULATION_OVERRIDE] = 0;
+
+    shared.exit_serial = shared.seat_serial;
+    simulation[ACTIVE_MACHINE] = 1;
+    paydirt_process_exit_request(simulation, &event_queue);
+    assert(!dismounts && !shared.exit_serial && !simulation[FOOT_STATE]);
+    simulation[ACTIVE_MACHINE] = 0;
+
+    shared.exit_serial = shared.seat_serial;
+    paydirt_process_exit_request(simulation, &event_queue);
+    assert(dismounts == 1 && !shared.exit_serial && simulation[FOOT_STATE] == 1);
+    shared.exit_serial = shared.seat_serial;
+    paydirt_process_exit_request(simulation, &event_queue);
+    assert(dismounts == 1 && !shared.exit_serial);
+
+    puts("Native cabinet IPC: activation, payouts, expiry, duplicate prevention, invalid funds and seat-scoped exits passed.");
     return 0;
 }

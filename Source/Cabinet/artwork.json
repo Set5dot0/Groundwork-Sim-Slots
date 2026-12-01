@@ -1,26 +1,25 @@
 {
   "sources": [
-    "paydirt_showroom_artwork.c",
-    "paydirt_showroom_artwork.S"
+    "store_icons.S",
+    "store_icons.c"
   ],
   "hooks": [
     {
-      "address": 5430922444,
-      "symbol": "paydirt_showroom_image_load",
-      "original": "45893c24488b4610"
+      "address": 5430921350,
+      "symbol": "store_icons_preload_hook",
+      "original": "488985a8000000"
     },
     {
       "address": 5448494204,
-      "symbol": "paydirt_showroom_image_card",
+      "symbol": "store_icons_draw_hook",
       "original": "410fb67c2434410fb65c2435"
     }
   ],
   "symbols": {
-    "paydirt_showroom_image_load_continue": 5430922452,
-    "paydirt_showroom_image_card_continue": 5448494216,
-    "paydirt_showroom_image_fallback": 5448494504,
-    "paydirt_showroom_image_apply": 5448494554,
-    "paydirt_load_ui_image": 5421152496,
-    "paydirt_drop_ui_arc": 5372337504
+    "store_icons_preload_continue": 5430921357,
+    "store_icons_draw_continue": 5448494216,
+    "store_icons_draw_apply": 5448494554,
+    "store_icons_load_image": 5421152496,
+    "store_icons_drop_arc": 5372337504
   }
 }

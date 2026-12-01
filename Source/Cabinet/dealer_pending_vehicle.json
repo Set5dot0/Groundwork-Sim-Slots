@@ -1,0 +1,17 @@
+{
+  "sources": [
+    "dealer_pending_vehicle.S"
+  ],
+  "hooks": [
+    {
+      "address": 5447916173,
+      "original": "e8aeea4efb",
+      "symbol": "dealer_pending_vehicle_identity",
+      "transfer": "call"
+    }
+  ],
+  "symbols": {
+    "dealer_pending_builder_return": 5447903721,
+    "dealer_pending_paid_buy_return": 5448627207
+  }
+}

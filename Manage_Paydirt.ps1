@@ -108,8 +108,13 @@ function Assert-KnownState([object]$State) {
     }).Count -eq 1)) {
         throw 'This installation belongs to another release. Use its matching removal command first.'
     }
+    $activeVariant = @($spec.variants | Where-Object {
+        $_.inputSha256 -eq $State.inputSha256 -and $_.outputSha256 -eq $State.outputSha256
+    })
+    $trustedSupport = $spec.supportFiles
+    if ($activeVariant.Count -eq 0) { $trustedSupport = $spec.legacySupportFiles }
     foreach ($file in @($State.supportFiles)) {
-        if (!(@($spec.supportFiles | Where-Object { $_.file -ceq $file.file -and $_.sha256 -ceq $file.sha256 }).Count -eq 1)) {
+        if (!(@($trustedSupport | Where-Object { $_.file -ceq $file.file -and $_.sha256 -ceq $file.sha256 }).Count -eq 1)) {
             throw 'The installed helper manifest belongs to a different Paydirt Slots release.'
         }
     }
@@ -204,6 +209,11 @@ try {
         throw 'Select the Groundwork Simulator installation containing game.exe and assets.pak.'
     }
     if ($state) {
+        if (@($spec.variants | Where-Object {
+            $_.inputSha256 -eq $state.inputSha256 -and $_.outputSha256 -eq $state.outputSha256
+        }).Count -eq 0) {
+            throw 'To update Paydirt Slots, run Remove_Paydirt.cmd, then run Install_Paydirt.cmd again.'
+        }
         if ($current -ne $state.outputSha256 -and $current -ne $state.inputSha256) {
             throw 'Steam or another mod changed game.exe. This installer will not replace that build. Run Remove_Paydirt.cmd to clear the previous install record, then install against a supported game executable.'
         }

@@ -19,14 +19,20 @@ typedef struct {
     int32_t gross_payout;
     int64_t heartbeat;
     int64_t request_deadline;
+    uint32_t seat_serial;
+    uint32_t exit_serial;
+    int64_t exit_deadline;
 } SlotChannel;
 
-_Static_assert(sizeof(SlotChannel) == 72, "IPC layout");
+_Static_assert(sizeof(SlotChannel) == 88, "IPC layout");
 _Static_assert(offsetof(SlotChannel, balance) == 16, "IPC balance");
 _Static_assert(offsetof(SlotChannel, request_sequence) == 24, "IPC request");
 _Static_assert(offsetof(SlotChannel, response_sequence) == 32, "IPC response");
 _Static_assert(offsetof(SlotChannel, heartbeat) == 56, "IPC heartbeat");
 _Static_assert(offsetof(SlotChannel, request_deadline) == 64, "IPC deadline");
+_Static_assert(offsetof(SlotChannel, seat_serial) == 72, "IPC seat serial");
+_Static_assert(offsetof(SlotChannel, exit_serial) == 76, "IPC exit serial");
+_Static_assert(offsetof(SlotChannel, exit_deadline) == 80, "IPC exit deadline");
 
 typedef struct {
     uint32_t size;
@@ -68,6 +74,7 @@ extern Wait paydirt_wait PRIVATE;
 extern Close paydirt_close PRIVATE;
 extern Spawn paydirt_create_process PRIVATE;
 
+extern void WIN PRIVATE paydirt_native_dismount(uint8_t *simulation, void *events);
 extern int WIN PRIVATE paydirt_identity_matches(const uint8_t *machine);
 extern int WIN PRIVATE paydirt_balance(const uint8_t *simulation, int64_t *balance);
 extern int WIN PRIVATE paydirt_settle(const uint8_t *simulation, int32_t bet,
@@ -75,6 +82,8 @@ extern int WIN PRIVATE paydirt_settle(const uint8_t *simulation, int32_t bet,
 
 enum {
     FOOT_STATE = 0x100c,
+    ACTIVE_MACHINE = 0x3170,
+    SIMULATION_OVERRIDE = 0x31a9,
     VEHICLES = 0x2e48,
     VEHICLE_COUNT = 0x2e50,
     VEHICLE_LENGTH = 0x620,
@@ -159,7 +168,7 @@ static int connect_channel(void)
     }
 
     channel->magic = UINT32_C(0x544f4c53);
-    channel->version = 1;
+    __atomic_store_n(&channel->version, 2, __ATOMIC_RELEASE);
     return 1;
 }
 
@@ -273,7 +282,7 @@ static void settle_pending(const uint8_t *simulation, int64_t now)
     int32_t bet = __atomic_load_n(&channel->bet, __ATOMIC_RELAXED);
     int64_t deadline = __atomic_load_n(&channel->request_deadline, __ATOMIC_RELAXED);
     if (now >= deadline || deadline - now > 5 * frequency ||
-        (bet != 25 && bet != 50 && bet != 100) || !channel->balance_ready) {
+        (bet != 500 && bet != 2500 && bet != 5000) || !channel->balance_ready) {
         respond(request, UNAVAILABLE, 0, NULL, 0);
         return;
     }
@@ -317,6 +326,7 @@ void WIN PRIVATE paydirt_seat_tick(const uint8_t *simulation, uint64_t selected)
     const uint8_t *cabinet = selected_cabinet(simulation, selected);
     if (!cabinet) {
         if (active_vehicle && channel) {
+            __atomic_store_n(&channel->exit_serial, 0, __ATOMIC_RELEASE);
             __atomic_store_n(&channel->cabinet_active, 0, __ATOMIC_RELEASE);
             __atomic_store_n(&channel->balance_ready, 0, __ATOMIC_RELEASE);
             reject_pending();
@@ -335,6 +345,9 @@ void WIN PRIVATE paydirt_seat_tick(const uint8_t *simulation, uint64_t selected)
         __atomic_store_n(&channel->balance_ready, 0, __ATOMIC_RELEASE);
         __atomic_store_n(&channel->heartbeat, 0, __ATOMIC_RELEASE);
         reject_pending();
+        __atomic_store_n(&channel->exit_serial, 0, __ATOMIC_RELEASE);
+        uint32_t serial = channel->seat_serial + 1;
+        __atomic_store_n(&channel->seat_serial, serial ? serial : 1, __ATOMIC_RELEASE);
         active_simulation = simulation;
         active_vehicle = cabinet;
         next_balance_read = 0;
@@ -349,4 +362,30 @@ void WIN PRIVATE paydirt_seat_tick(const uint8_t *simulation, uint64_t selected)
     }
 done:
     __atomic_clear(&tick_lock, __ATOMIC_RELEASE);
+}
+
+void WIN PRIVATE paydirt_process_exit_request(uint8_t *simulation, void *events)
+{
+    if (__atomic_test_and_set(&tick_lock, __ATOMIC_ACQUIRE))
+        return;
+
+    int leave = 0;
+    if (channel && active_simulation == simulation && events) {
+        uint32_t serial = __atomic_exchange_n(&channel->exit_serial, 0, __ATOMIC_ACQUIRE);
+        int64_t now;
+        if (serial && serial == channel->seat_serial && active_vehicle &&
+            !simulation[SIMULATION_OVERRIDE] && read_word(simulation + ACTIVE_MACHINE) == active_index &&
+            selected_cabinet(simulation, active_index) == active_vehicle &&
+            paydirt_counter(&now) && now > 0) {
+            int64_t deadline = __atomic_load_n(&channel->exit_deadline, __ATOMIC_RELAXED);
+            int64_t heartbeat = __atomic_load_n(&channel->heartbeat, __ATOMIC_RELAXED);
+            // Economy publishes a heartbeat only for a verified local company.
+            leave = deadline >= now && deadline - now <= frequency * 2 &&
+                    heartbeat > 0 && now >= heartbeat && now - heartbeat <= frequency;
+        }
+    }
+    __atomic_clear(&tick_lock, __ATOMIC_RELEASE);
+
+    if (leave)
+        paydirt_native_dismount(simulation, events);
 }

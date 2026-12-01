@@ -9,5 +9,8 @@
   "details.json",
   "hire.json",
   "spatial_engine.json",
-  "physics.json"
+  "physics.json",
+  "paydirt_hitch.json",
+  "dealer_pending_vehicle.json",
+  "exit.json"
 ]

@@ -21,14 +21,21 @@ It writes `build/Paydirt_Native_Data.json` and local patched game fixtures.
 The release installer adds the built panel's SHA-256 to the manifest under
 `supportFiles`. Keep the original game files from your own installation.
 
-Build the Windows panel with a C# compiler targeting .NET Framework 4.5 or
-later. For example, with Mono's compiler:
+Build the Windows panel with Go 1.24 or newer. From the extracted ZIP
+root on Linux or WSL:
 
 ```sh
-mcs -sdk:4.5 -langversion:5 -target:winexe -platform:x64 \
-  -r:System.Windows.Forms -r:System.Drawing -out:PaydirtSlots.exe \
-  Source/Panel/PaydirtSlots.cs Source/Panel/SlotWindow.cs Source/Panel/SlotMachine.cs
+cd Source/Panel
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false \
+  -ldflags "-s -w -H windowsgui" -o ../../PaydirtSlots.exe .
 ```
+
+On Windows x64, run the same `go build` command without the environment
+variable assignments. The panel uses the Go standard library.
+
+The cabinet GLB included in the ZIP already contains the marker used by the
+cabinet-specific hitch hook. After preparing a replacement cabinet model,
+run `Source/Cabinet/mark_cabinet_glb.py` on the new GLB before rebuilding.
 
 The native bridge accepts one request at a time while the local player
 uses the cabinet. The native game thread settles the spin and returns

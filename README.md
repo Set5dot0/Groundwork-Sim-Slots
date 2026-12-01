@@ -1,22 +1,21 @@
 # Paydirt Slots
 
-Buy the **Paydirt Slot Machine** for €1,000 from the Machine Dealer in Groundwork Simulator. The cabinet uses your single-player company balance and keeps its purchased identity in saves.
+Buy the **Paydirt Slot Machine** for €1,000 from the Machine Dealer in Groundwork Simulator. Bets and payouts use your single-player company account.
 
-## Installation
+[Download Paydirt Slots v0.1.5](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases/tag/v0.1.5)
 
-[Download the Windows installer ZIP](https://github.com/Set5dot0/Groundwork-Sim-Slots/releases).
+## Install and play
 
-1. Close Groundwork Simulator and extract the ZIP.
-2. Run **Install_Paydirt.cmd** and select the game's Steam installation.
-3. Open **Machine Dealer → Machines & Equipment**, buy the cabinet, and approach it. Press **E** to use it.
-4. Press **Shift+F6** to cycle the bet and **Shift+F7** to spin.
+1. Extract the ZIP. If you installed a prior standalone build, run `Remove_Paydirt.cmd` first.
+2. Run `Install_Paydirt.cmd` and select your Groundwork installation.
+3. In a single-player save, buy the cabinet from **Machine Dealer → Machines & Equipment**. Approach it and press **E**.
+4. Choose a €500, €2,500, or €5,000 bet and click **Spin** on the full-screen panel.
+5. Click **Leave cabinet** or press **Esc** to return to the game on foot, facing the cabinet. Groundwork's **Enter Machine** control also exits the cabinet.
 
-Version **v0.1.1** supports the Windows x64 **Groundwork Simulator 0.1.4.8** stock executable and its verified Menu Map Selector build. To clear a v0.1.0 install record after Steam updates the game, run **Remove_Paydirt.cmd** before installing v0.1.1. Removal preserves the updated executable and the user's saves. Choose the combined profile in Groundwork Mod Launcher to run Paydirt alongside mods that use the same native hooks.
+Version **0.1.5** supports Windows x64 **Groundwork Simulator 0.1.4.8**, stock or with Menu Map Selector v0.3.3. The cabinet keeps its own ID through the dealer's delivery and receipt. Its pickup hitch is disabled. Run `Preview_Paydirt.cmd` to try the panel outside the game.
+
+Machine Transport uses the cabinet's own name and model. [Machine Transport source](https://github.com/Set5dot0/groundwork-mod-loader/tree/v0.2.22/Composition/Transport).
 
 ## Build
 
-See [Source/BUILD.md](Source/BUILD.md) for the native and Windows panel build instructions. The release ZIP contains the cabinet model, dealer card, compiled panel, and installer. Supply a stock Windows executable from your own game installation.
-
-## Verification
-
-The 0.1.4.8 stock and Menu Map Selector patch builds were checked for exact forward and reverse reconstruction. The native cabinet bridge fixture covers seat detection, spin settlement, insufficient funds, duplicate requests, and stale requests. Live Windows gameplay remains unverified.
+[Source and build instructions](Source/BUILD.md)
