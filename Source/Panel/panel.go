@@ -47,7 +47,6 @@ type control int
 
 const (
 	noControl control = iota
-	backControl
 	spinControl
 	firstBet
 	secondBet
@@ -61,7 +60,6 @@ var (
 	multipliers   = [...]int32{7, 10, 20, 35, 65, 175}
 	stopDelays    = [...]time.Duration{260 * time.Millisecond, 420 * time.Millisecond, 580 * time.Millisecond}
 	controlBounds = [...]rect{
-		backControl: box(930, 27, 151, 46),
 		spinControl: box(715, 402, 366, 62),
 		firstBet:    box(115, 406, 100, 54),
 		secondBet:   box(226, 406, 100, 54),
@@ -70,7 +68,7 @@ var (
 )
 
 func (l layout) hit(p point) control {
-	for id := backControl; id <= thirdBet; id++ {
+	for id := spinControl; id <= thirdBet; id++ {
 		if l.bounds(controlBounds[id]).contains(p) {
 			return id
 		}

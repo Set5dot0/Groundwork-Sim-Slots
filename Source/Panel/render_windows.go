@@ -158,12 +158,10 @@ func (w *slotWindow) paintPanel(p painter) {
 	p.fill(box(12, 12, 1096, 4), brass)
 
 	p.text("PAYDIRT SLOTS", titleFont, lightInk, box(38, 21, 650, 60), left)
-	label := "Leave cabinet"
 	if w.preview {
-		label = "Close"
-		p.text("PREVIEW", smallFont, brass, box(752, 28, 156, 44), right)
+		p.text("PREVIEW", smallFont, brass, box(670, 28, 156, 44), right)
 	}
-	p.button(backControl, label, false, w.hover)
+	p.text("Press E to exit", buttonFont, lightInk, box(846, 27, 235, 46), right)
 
 	p.fill(box(38, 96, 1043, 76), surfaceBG)
 	p.frame(box(38, 96, 1043, 76), lineColor)
@@ -184,7 +182,7 @@ func (w *slotWindow) paintPanel(p painter) {
 	for i, bet := range bets {
 		p.button(firstBet+control(i), amount(int64(bet)), i == w.panel.betIndex, w.hover)
 	}
-	label = "SPIN"
+	label := "SPIN"
 	if w.panel.delayed {
 		label = "AWAITING GAME"
 	} else if w.panel.spinning {

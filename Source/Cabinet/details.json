@@ -4,21 +4,19 @@
   ],
   "hooks": [
     {
-      "address": 5448720016,
+      "address": 5448720656,
       "symbol": "paydirt_detail_header",
-      "original": "488d0d21c25605"
+      "original": "660f6f0548161c05"
     },
     {
-      "address": 5448723822,
+      "address": 5448724400,
       "symbol": "paydirt_detail_label",
-      "original": "488d0d43b35605"
+      "original": "660f6f05a8071c05"
     }
   ],
   "symbols": {
-    "paydirt_stock_dealer_names": 5538291896,
-    "paydirt_detail_header_stock": 5448720023,
-    "paydirt_detail_header_custom": 5448720656,
-    "paydirt_detail_label_stock": 5448723829,
-    "paydirt_detail_label_custom": 5448724400
+    "paydirt_detail_header_resume": 5448720664,
+    "paydirt_detail_label_resume": 5448724408,
+    "paydirt_detail_stock_style": 5534447456
   }
 }

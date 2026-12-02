@@ -1,4 +1,4 @@
-PAYDIRT SLOTS v0.1.6
+PAYDIRT SLOTS v0.1.17
 Groundwork Simulator 0.1.4.8 · Windows x64 · Single-player
 
 INSTALL
@@ -13,24 +13,25 @@ BUY AND PLAY
 
 1. Open Machine Dealer > Machines & Equipment and buy the Paydirt Slot
    Machine for €1,000. Keep a delivery bay clear.
-2. Aim at the delivered cabinet to see Play Slots, then press E to open
+2. Aim at the delivered cabinet to see Play Slots, then press E once to open
    the full-screen panel.
 3. Click a bet of €500, €2,500, or €5,000, then click Spin.
-4. Click Leave cabinet or press Esc to return to the game on foot, facing
-   the cabinet. Groundwork's Enter Machine control also exits the cabinet.
+4. Press E once to exit and return to the game facing the cabinet.
+   With a custom keyboard binding, use Enter Machine.
 
 Your company account pays the bet and receives any payout. The panel
 displays your balance and the paytable. Run Preview_Paydirt.cmd to try
 the mouse controls with a preview balance outside the game.
 
-The cabinet stays in its delivery bay. The hitch is disabled for
+The cabinet stays in its delivery bay. Its collision and interaction areas
+fit the cabinet and its lever. The hitch is disabled for
 Paydirt cabinets, including previously purchased cabinets. Other
 vehicles keep their usual hitch controls.
 
 COMPATIBILITY
 
 This installer supports stock Windows 0.1.4.8 and Menu Map Selector
-v0.3.3. Use the current Groundwork Mod Launcher to combine Paydirt Slots
+v0.3.4. Use the current Groundwork Mod Launcher to combine Paydirt Slots
 with other supported mods.
 The standalone Orange Lambo and Paydirt installers share dealer
 code. Restore the base executable before using a standalone installer.
@@ -41,4 +42,7 @@ The installer and game integration were checked with native fixtures.
 Live Windows input and rendering still need a playtest.
 
 Run Remove_Paydirt.cmd to restore the executable from before
-installation. Source and build instructions are in Source.
+installation. If the current Mod Launcher is running a Paydirt profile,
+its panel stays installed. Source and build instructions are in Source.
+
+The Machine Dealer shows the mod’s name and high-resolution thumbnail.

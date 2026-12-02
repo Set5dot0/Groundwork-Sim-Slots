@@ -11,7 +11,7 @@ func TestFullscreenHitTargets(t *testing.T) {
 	for _, screen := range []point{{800, 600}, {1280, 720}, {1920, 1080}, {2048, 1067}, {3440, 1440}, {3840, 2160}, {1200, 1920}} {
 		t.Run(fmt.Sprintf("%dx%d", screen.x, screen.y), func(t *testing.T) {
 			layout := fitLayout(screen.x, screen.y)
-			for id := backControl; id <= thirdBet; id++ {
+			for id := spinControl; id <= thirdBet; id++ {
 				r := layout.bounds(controlBounds[id])
 				if r.left < 0 || r.top < 0 || r.right > screen.x || r.bottom > screen.y || r.width() < 30 || r.height() < 28 {
 					t.Fatalf("button %d is not comfortably inside the screen: %+v", id, r)
@@ -21,6 +21,9 @@ func TestFullscreenHitTargets(t *testing.T) {
 						t.Errorf("button %d hit as %d at %+v", id, hit, p)
 					}
 				}
+			}
+			if hit := layout.hit(layout.project(995, 50)); hit != noControl {
+				t.Errorf("exit instruction received a mouse action: %d", hit)
 			}
 			if hit := layout.hit(point{0, 0}); hit != noControl {
 				t.Errorf("edge of the full-screen backdrop triggered button %d", hit)
@@ -42,10 +45,7 @@ func TestMouseClickMustStartAndEndInSameControl(t *testing.T) {
 	if c.up(secondBet) != secondBet || c.up(secondBet) != noControl {
 		t.Fatal("single mouse click did not select bet exactly once")
 	}
-	c.down(backControl)
-	if c.up(backControl) != backControl {
-		t.Fatal("mouse click did not close the panel")
-	}
+
 }
 
 func TestPanelDoesNotReopenForSameSeat(t *testing.T) {

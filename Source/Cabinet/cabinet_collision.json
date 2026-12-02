@@ -1,0 +1,36 @@
+{
+  "sources": [
+    "paydirt_player_walk.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "paydirt_moving_shapes",
+      "address": 5493876512,
+      "original": "80ba0406000000"
+    },
+    {
+      "symbol": "paydirt_attachment_shapes",
+      "address": 5493920622,
+      "original": "80bb0406000000"
+    },
+    {
+      "symbol": "paydirt_pickup_wheels",
+      "address": 5495633353,
+      "original": "83f80b0f8584020000"
+    },
+    {
+      "symbol": "paydirt_precise_body",
+      "address": 5493882713,
+      "original": "488d8c2450020000"
+    }
+  ],
+  "symbols": {
+    "paydirt_moving_shapes_stock": 5493876519,
+    "paydirt_moving_shapes_empty": 5493879797,
+    "paydirt_attachment_shapes_stock": 5493920629,
+    "paydirt_attachment_shapes_empty": 5493920662,
+    "paydirt_pickup_wheels_stock": 5495633362,
+    "paydirt_pickup_wheels_empty": 5495634006,
+    "paydirt_precise_body_resume": 5493882721
+  }
+}

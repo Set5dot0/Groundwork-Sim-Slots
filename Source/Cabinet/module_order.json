@@ -1,9 +1,9 @@
 [
   "core.json",
   "purchased_identity.json",
+  "cabinet_collision.json",
   "delivery_core.json",
   "paid.json",
-  "artwork.json",
   "buy_button.json",
   "paid_transaction.json",
   "details.json",
@@ -13,5 +13,6 @@
   "paydirt_hitch.json",
   "dealer_pending_vehicle.json",
   "exit.json",
-  "entry_prompt.json"
+  "entry_prompt.json",
+  "interaction_bounds.json"
 ]

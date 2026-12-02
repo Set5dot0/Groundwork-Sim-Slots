@@ -32,6 +32,7 @@ const (
 	hotkeyClose = 0x50d0
 	hotkeyBet   = 0x50d1
 	hotkeySpin  = 0x50d2
+	keyE        = 0x45
 	keyEscape   = 0x1b
 	keyF6       = 0x75
 	keyF7       = 0x76
@@ -353,6 +354,7 @@ func (w *slotWindow) openOnMonitor(monitor uintptr) {
 		showWindow.Call(w.handle, 5)
 	} else {
 		w.raw = registerMouse(w.handle)
+		// Groundwork receives its Enter Machine key directly and toggles the cabinet seat.
 		for i, spec := range [3][2]uintptr{{0x4000, keyEscape}, {0x4004, keyF6}, {0x4004, keyF7}} {
 			ok, _, _ := registerHotkey.Call(w.handle, uintptr(hotkeyClose+i), spec[0], spec[1])
 			w.hotkeys[i] = ok != 0
@@ -487,8 +489,6 @@ func (w *slotWindow) activate(id control) {
 		return
 	}
 	switch id {
-	case backControl:
-		w.dismiss()
 	case spinControl:
 		w.spin()
 	case firstBet, secondBet, thirdBet:
@@ -628,7 +628,7 @@ func windowProc(handle uintptr, msg uint32, wParam, lParam uintptr) uintptr {
 	case wmKeyDown:
 		if w.preview && lParam&0x40000000 == 0 {
 			switch wParam {
-			case keyEscape:
+			case keyE, keyEscape:
 				w.dismiss()
 			case 0x20, 0x0d:
 				w.activate(spinControl)
@@ -638,7 +638,9 @@ func windowProc(handle uintptr, msg uint32, wParam, lParam uintptr) uintptr {
 		if !w.preview {
 			switch wParam {
 			case hotkeyClose:
-				w.activate(backControl)
+				if w.visible {
+					w.dismiss()
+				}
 			case hotkeyBet:
 				w.activate(firstBet + control((w.panel.betIndex+1)%len(bets)))
 			case hotkeySpin:

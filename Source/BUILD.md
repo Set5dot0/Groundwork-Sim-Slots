@@ -1,25 +1,21 @@
 # Build Paydirt Slots
 
-The native modules build with Python 3, Pillow, GCC and GNU binutils on
-x86-64 Linux or WSL. Provide an original Windows game.exe from your
-Groundwork Simulator 0.1.4.8 installation. Run from the extracted ZIP root.
+Use the composition source in Groundwork Mod Launcher v0.2.47 to reproduce
+the two native executable variants shipped with Paydirt Slots v0.1.17.
+Provide the Windows x64 Groundwork Simulator 0.1.4.8 files from your own
+installation. On x86-64 Linux or WSL with Python 3, GCC and GNU binutils,
+run the following from the extracted Paydirt Slots ZIP.
 
 ```sh
-python3 -B Source/Cabinet/build.py \
-  --original /path/to/game.exe \
-  --model Paydirt_Cabinet_Groundwork.glb \
-  --dealer-card Paydirt_Dealer_Card.png \
-  --extra-module Source/Cabinet/seat.json \
-  --extra-module Source/Bridge/bridge.json \
-  --extra-module Source/Economy/paydirt_economy.json \
-  --work build
+python3 -B /path/to/launcher/Composition/build_profile_deltas.py \
+  --stock-exe /path/to/stock/game.exe \
+  --selector-exe /path/to/menu-selector/game.exe \
+  --slots . --profile slots --output ./profiles
 ```
 
-The build recognizes the supported 0.1.4.8 Menu Map Selector executable
-through an additional `--menu-selector /path/to/game.exe` argument.
-It writes `build/Paydirt_Native_Data.json` and local patched game fixtures.
-The release installer adds the built panel's SHA-256 to the manifest under
-`supportFiles`. Keep the original game files from your own installation.
+The generated `profiles/slots.json` contains the assets and reversible
+deltas for both variants. The installer manifest also records verified
+panel and previous-release hashes used during installation and removal.
 
 Build the Windows panel with Go 1.24 or newer. From the extracted ZIP
 root on Linux or WSL:

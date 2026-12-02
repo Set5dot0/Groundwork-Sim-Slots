@@ -1,0 +1,15 @@
+{
+  "sources": [
+    "paydirt_interaction_bounds.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "paydirt_interaction_bounds",
+      "address": 5491188431,
+      "original": "f3440f103c08"
+    }
+  ],
+  "symbols": {
+    "paydirt_interaction_resume": 5491188437
+  }
+}

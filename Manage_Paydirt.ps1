@@ -108,11 +108,7 @@ function Assert-KnownState([object]$State) {
     }).Count -eq 1)) {
         throw 'This installation belongs to another release. Use its matching removal command first.'
     }
-    $activeVariant = @($spec.variants | Where-Object {
-        $_.inputSha256 -eq $State.inputSha256 -and $_.outputSha256 -eq $State.outputSha256
-    })
-    $trustedSupport = $spec.supportFiles
-    if ($activeVariant.Count -eq 0) { $trustedSupport = $spec.legacySupportFiles }
+    $trustedSupport = @($spec.legacySupportFiles) + @($spec.supportFiles)
     foreach ($file in @($State.supportFiles)) {
         if (!(@($trustedSupport | Where-Object { $_.file -ceq $file.file -and $_.sha256 -ceq $file.sha256 }).Count -eq 1)) {
             throw 'The installed helper manifest belongs to a different Paydirt Slots release.'
@@ -145,8 +141,24 @@ function Remove-EmptyFolder([string]$Path) {
         }
     }
 }
+function Get-LauncherPaydirtState([string]$LauncherFolder, [string]$GameHash) {
+    $ownership = Join-Path $LauncherFolder 'ownership.json'
+    if (!(Test-Path -LiteralPath $ownership)) { return 'none' }
+    Assert-Plain $ownership
+    $entry = [IO.File]::ReadAllText($ownership) | ConvertFrom-Json
+    if ($entry.version -ne 1 -or $entry.gameSha256 -cnotmatch '^[a-f0-9]{64}$') {
+        throw 'The Mod Launcher install record could not be verified. Existing files were preserved.'
+    }
+    if ($entry.gameSha256 -cne $GameHash) { return 'none' }
+    $usesPaydirt = $entry.PSObject.Properties['usesPaydirt']
+    if ($null -eq $usesPaydirt) { return 'legacy' }
+    if ($usesPaydirt.Value -isnot [bool]) { throw 'Invalid Paydirt Slots launcher ownership record.' }
+    if ($usesPaydirt.Value) { return 'enabled' }
+    return 'disabled'
+}
 
 $mutex = $null
+$launcherLock = $null
 $held = $false
 $stage = $null
 $candidate = $null
@@ -165,34 +177,60 @@ try {
     $mutex = New-Object Threading.Mutex($false, $mutexName)
     try { $held = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $held = $true }
     if (!$held) { throw 'Another Paydirt Slots installation or removal is already running for this game.' }
+    $launcherFolder = Join-Path $folder.FullName '.groundwork-mod-launcher'
+    [void][IO.Directory]::CreateDirectory($launcherFolder)
+    Assert-Plain $launcherFolder
+    $launcherLockPath = Join-Path $launcherFolder 'lock'
+    if (Test-Path -LiteralPath $launcherLockPath) { Assert-Plain $launcherLockPath }
+    try { $launcherLock = [IO.File]::Open($launcherLockPath, 'OpenOrCreate', 'ReadWrite', 'None') }
+    catch { throw ('Could not lock the game folder for installation: ' + $_.Exception.Message) }
+    if (Test-Path -LiteralPath (Join-Path $launcherFolder 'pending')) {
+        throw 'Finish recovery in the Mod Launcher before using the standalone installer.'
+    }
     $spec = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Paydirt_Patch_Data.json')) | ConvertFrom-Json
     Test-SupportData @($spec.supportFiles)
     $state = $null
     if (Test-Path -LiteralPath $support) {
-        $state = Read-InstallState
-        Assert-KnownState $state
+        Assert-Plain $support
+        if (!(Test-Path -LiteralPath $support -PathType Container)) {
+            throw ('The Paydirt Slots support path is occupied by a file: ' + $support)
+        }
+        if (Test-Path -LiteralPath $receipt) {
+            $state = Read-InstallState
+            Assert-KnownState $state
+        } elseif ($Action -eq 'Install' -and @([IO.Directory]::EnumerateFileSystemEntries($support)).Count -ne 0) {
+            throw ('The folder ' + $support + ' already contains files without a Paydirt Slots install record. Its contents were preserved.')
+        }
     }
-    if ($Action -eq 'Remove' -and !$state) { Write-Host 'The slot machine mod is already removed.'; return }
+    if ($Action -eq 'Remove' -and !$state) { Write-Host 'No standalone Paydirt Slots installation is recorded.'; return }
     $current = Get-PathHash $game
+    $launcherPaydirt = Get-LauncherPaydirtState $launcherFolder $current
+    $knownBase = $current -in (@($spec.variants.inputSha256) + @($spec.legacyVariants.inputSha256))
 
     if ($Action -eq 'Remove') {
         Assert-GameClosed $game
         if (Test-Path -LiteralPath $backup) { Assert-Plain $backup }
-        if ($current -eq $state.outputSha256) {
+        if (!$knownBase -and $launcherPaydirt -eq 'legacy') {
+            throw 'This launcher version cannot report whether it uses the Paydirt panel. Update the Mod Launcher or use Play Vanilla, then run Remove again.'
+        }
+        if ($launcherPaydirt -eq 'none' -and !$knownBase -and $current -ne $state.outputSha256) {
+            throw 'The current game.exe could still be using the Paydirt panel. Switch to a verified game profile before removing the standalone installation.'
+        }
+        if ($launcherPaydirt -ne 'enabled' -and $current -eq $state.outputSha256) {
             if (![IO.File]::Exists($backup) -or (Get-PathHash $backup) -ne $state.inputSha256) {
                 throw 'The original executable backup is missing or modified. The game and installed support were preserved.'
             }
             $candidate = New-LocalTemp $support
             Copy-Verified $backup $candidate $state.inputSha256
             Set-VerifiedExecutable $candidate $state.inputSha256 $current
-        } elseif ($current -ne $state.inputSha256) {
-            Write-Host 'Steam or another mod changed game.exe. Keeping the executable that is there now.'
         }
-        foreach ($entry in @($state.supportFiles)) {
-            $target = Get-SupportPath $support $entry.file
-            if ([IO.File]::Exists($target)) {
-                if ((Get-PathHash $target) -eq $entry.sha256) { [IO.File]::Delete($target) }
-                else { Write-Host ('Keeping changed file: ' + $target) }
+        if ($launcherPaydirt -ne 'enabled') {
+            foreach ($entry in @($state.supportFiles)) {
+                $target = Get-SupportPath $support $entry.file
+                if ([IO.File]::Exists($target)) {
+                    if ((Get-PathHash $target) -eq $entry.sha256) { [IO.File]::Delete($target) }
+                    else { Write-Host ('Keeping changed file: ' + $target) }
+                }
             }
         }
         if ([IO.File]::Exists($backup)) {
@@ -201,10 +239,15 @@ try {
         }
         [IO.File]::Delete($receipt)
         Remove-EmptyFolder $support
-        Write-Host 'Paydirt Slots removed.'
+        if ($launcherPaydirt -eq 'enabled') {
+            Write-Host 'Removed the standalone Paydirt Slots installation record. Paydirt Slots is still enabled in the Mod Launcher.'
+        } else { Write-Host 'Paydirt Slots removed.' }
         return
     }
 
+    if ($launcherPaydirt -eq 'enabled' -or (!$knownBase -and $launcherPaydirt -eq 'legacy')) {
+        throw 'Paydirt Slots is managed by the Mod Launcher. Use the launcher to apply it, or select Play Vanilla before installing the standalone version.'
+    }
     if (![IO.File]::Exists((Join-Path $folder.FullName 'assets.pak'))) {
         throw 'Select the Groundwork Simulator installation containing game.exe and assets.pak.'
     }
@@ -219,6 +262,9 @@ try {
         }
         Assert-Plain $backup
         if ((Get-PathHash $backup) -ne $state.inputSha256) { throw 'The original executable backup was modified.' }
+        if ($state.supportFiles[0].sha256 -cne $spec.supportFiles[0].sha256) {
+            throw 'To update the Paydirt Slots panel, run Remove_Paydirt.cmd, then run Install_Paydirt.cmd again.'
+        }
         Test-OrRepairSupport @($state.supportFiles)
         if ($current -eq $state.outputSha256) { Write-Host 'Paydirt Slots already installed. Launch Groundwork normally in Steam.'; return }
     }
@@ -241,6 +287,7 @@ try {
         $candidate = New-LocalTemp $stage
         Write-PaydirtExecutable $game $candidate $spec $variant $PSScriptRoot
         $candidateName = [IO.Path]::GetFileName($candidate)
+        if ([IO.Directory]::Exists($support)) { [IO.Directory]::Delete($support, $false) }
         [IO.Directory]::Move($stage, $support)
         $candidate = Join-Path $support $candidateName
         $stage = $null
@@ -259,6 +306,7 @@ catch {
 finally {
     if ($candidate -and [IO.File]::Exists($candidate)) { [IO.File]::Delete($candidate) }
     if ($stage -and [IO.Directory]::Exists($stage)) { [IO.Directory]::Delete($stage, $true) }
+    if ($launcherLock) { $launcherLock.Dispose() }
     if ($held) { $mutex.ReleaseMutex() }
     if ($mutex) { $mutex.Dispose() }
 }
